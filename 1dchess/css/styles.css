@@ -1,3 +1,93 @@
+
+/* --- CHESS CANVAS GLOW PULSE --- */
+#chess-canvas {
+  position: relative;
+  border-radius: 14px;
+  box-shadow: 0 0 20px rgba(0, 255, 180, 0.2);
+  transition: box-shadow 0.5s ease, transform 0.3s ease;
+  animation: idle-glow 6s ease-in-out infinite;
+}
+
+/* Idle breathing glow */
+@keyframes idle-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 255, 180, 0.15);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 255, 180, 0.35);
+    transform: scale(1.01);
+  }
+}
+
+/* Strong pulse after move */
+#chess-canvas.move-pulse {
+  animation: move-pulse 0.6s ease-out;
+}
+
+@keyframes move-pulse {
+  0% {
+    box-shadow: 0 0 25px rgba(0, 255, 180, 0.7);
+    transform: scale(1.02);
+  }
+  50% {
+    box-shadow: 0 0 50px rgba(0, 255, 180, 1);
+    transform: scale(1.03);
+  }
+  100% {
+    box-shadow: 0 0 25px rgba(0, 255, 180, 0.3);
+    transform: scale(1);
+  }
+}
+
+/* --- HYPRLISH BACKGROUND --- */
+.hypr-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(circle at 10% 20%, #1c1c1c, #0b0b0b 80%);
+  overflow: hidden;
+}
+
+/* floating orbs */
+.orb {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(0,255,200,0.4), transparent 70%);
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: float 20s ease-in-out infinite;
+  opacity: 0.4;
+}
+
+.orb:nth-child(1) { top: 10%; left: 15%; }
+.orb:nth-child(2) { top: 50%; left: 70%; background: radial-gradient(circle, rgba(174,129,255,0.4), transparent 70%); }
+.orb:nth-child(3) { top: 80%; left: 30%; background: radial-gradient(circle, rgba(255,216,107,0.4), transparent 70%); }
+
+.delay1 { animation-delay: 5s; }
+.delay2 { animation-delay: 10s; }
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.5;
+  }
+  25% {
+    transform: translate(40px, -60px) scale(1.1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(-30px, 40px) scale(1.05);
+    opacity: 0.4;
+  }
+  75% {
+    transform: translate(20px, 30px) scale(0.95);
+    opacity: 0.5;
+  }
+}
+
+
 header .site-title {
   font-family: Varela Round, Arial, Helvetica, sans-serif;
 
@@ -13,101 +103,209 @@ header .site-title .site-subtitle {
   font-size: 16px;
 }
 
+/* --- Base Layout --- */
 body {
-	padding: 0;
-	margin: 0; 
-  background-color: #3e3d32;
-  font-family: Consolas,monaco,monospace; 
+  margin: 0;
+  padding: 0;
+  font-family: "Varela Round", Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #0f0f0f, #1c1c1c 60%, #222831);
+  color: #e8e8e8;
+  overflow-x: hidden;
 }
 
+/* --- Header --- */
+header .site-title {
+  padding: 40px 0;
+  text-align: center;
+  font-size: 3rem;
+  color: #8affff;
+  text-shadow: 0 0 15px rgba(138, 255, 255, 0.6);
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+header .site-title:hover {
+  letter-spacing: 1px;
+  text-shadow: 0 0 25px rgba(138, 255, 255, 0.9);
+}
+
+header .site-title .site-subtitle {
+  font-size: 0.9rem;
+  color: #ffd86b;
+  margin-top: 5px;
+  text-shadow: 0 0 10px rgba(255, 216, 107, 0.4);
+}
+
+/* --- Canvas Board --- */
 canvas {
-	background: #eee;
-	display: block;
-	margin: 16px auto;
-  margin-bottom: 0px;
+  display: block;
+  margin: 20px auto;
+  background: rgba(240, 240, 240, 0.1);
+  border-radius: 15px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 20px rgba(100, 255, 218, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
 }
 
+canvas:hover {
+  box-shadow: 0 0 25px rgba(100, 255, 218, 0.3);
+  transform: scale(1.01);
+}
+
+/* --- Buttons --- */
 #buttons {
-	display: flex;
-	justify-content: center;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
 }
 
 [type=button] {
-  background-color: #4CAF50; /* Green */
-  border: none;
-  color: white;
-  padding: 15px 32px;
-  text-align: center;
-  text-decoration: none;
-  font-size: 16px;
-  margin: 5px 10px;
+  background: rgba(0, 255, 180, 0.1);
+  border: 1px solid rgba(0, 255, 180, 0.3);
+  color: #00ffd0;
+  padding: 12px 28px;
+  margin: 10px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 15px rgba(0, 255, 180, 0.15);
+}
+
+[type=button]:hover {
+  background: rgba(0, 255, 180, 0.2);
+  box-shadow: 0 0 20px rgba(0, 255, 180, 0.4);
+  transform: translateY(-2px);
 }
 
 .invisible {
-	visibility: hidden;
+  visibility: hidden;
 }
 
+/* --- Main Content --- */
 main {
-  background-color: #585647;
-  padding: 8px 16px;
-  margin: 8px 16px;
-  border-radius: 10px;
-  color: #FFFFFF;
+  background: rgba(40, 40, 40, 0.4);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  margin: 20px auto;
+  padding: 20px 30px;
+  width: 80%;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.spoiler-box {
-  width: 26em;
-  display: inline-block;
-  background-color: #272822;
-
-  text-indent: -9999px;/* sends the text off-screen */
-}
-
-.spoiler-box:hover{
-  color: #ae81ff;
-  text-indent: 0px;
-}
-
-
+/* --- Typography --- */
 h1, h2, h3, h4, h5, h6 {
-  color: #a6e22e;
+  color: #9eff9e;
+  text-shadow: 0 0 12px rgba(158, 255, 158, 0.4);
 }
 
 p, li {
-  color: #e6db74;
+  color: #e0e0e0;
+  line-height: 1.6;
 }
 
 a {
-  color: #4782b2;
+  color: #6ecbff;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  color: #a4f6ff;
+  text-shadow: 0 0 8px rgba(164, 246, 255, 0.5);
 }
 
 strong {
-  color: #f92672;
-  font-weight: normal;
+  color: #ff77aa;
+  font-weight: bold;
+  text-shadow: 0 0 6px rgba(255, 119, 170, 0.5);
 }
 
-ul {
-  list-style: none; /* Remove default bullets */
+/* --- Spoiler Box --- */
+.spoiler-box {
+  display: inline-block;
+  background: rgba(20, 20, 20, 0.8);
+  color: transparent;
+  border-radius: 8px;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
-/* https://www.w3schools.com/howto/howto_css_bullet_color.asp */
-ul li::before {
-  content: "\2022";  /* Add content: \2022 is the CSS Code/unicode for a bullet */
-  color: #fd971f; /* Change the color */
-  display: inline-block; /* Needed to add space between the bullet and the text */
-  width: 1em; /* Also needed for space (tweak if needed) */
-  margin-left: -1em; /* Also needed for space (tweak if needed) */
-}
-
-.purple {
+.spoiler-box:hover {
   color: #ae81ff;
+  background: rgba(60, 60, 60, 0.9);
+  text-shadow: 0 0 10px rgba(174, 129, 255, 0.6);
+}
+
+/* --- Lists --- */
+ul {
+  list-style: none;
+  padding-left: 1em;
+}
+
+ul li::before {
+  content: "•";
+  color: #ffcc6f;
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em;
+}
+
+/* --- Special Colors --- */
+.purple {
+  color: #b084ff;
 }
 
 p.moverules {
-  color: #66d9ef;
+  color: #7be0ff;
   margin-top: 0px;
 }
 
 h3.piecerules {
   margin-bottom: 0px;
+}
+
+/* --- Smooth Transitions --- */
+* {
+  transition: all 0.2s ease-in-out;
+}
+
+
+
+/* --- RIPPLE EFFECT --- */
+#ripple-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 800px;
+  height: 100px;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.ripple {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,255,180,0.8) 0%, transparent 70%);
+  transform: scale(0);
+  animation: rippleExpand 0.9s ease-out forwards;
+  filter: blur(2px);
+}
+
+@keyframes rippleExpand {
+  to {
+    transform: scale(12);
+    opacity: 0;
+  }
 }

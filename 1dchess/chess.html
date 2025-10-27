@@ -1,15 +1,9 @@
 <!DOCTYPE html>
 <html>
-<head>
-	<!-- Google tag (gtag.js) -->
-	<script async src="https://www.googletagmanager.com/gtag/js?id=G-M03GCRBYV1"></script>
-	<script>
-	window.dataLayer = window.dataLayer || [];
-	function gtag(){dataLayer.push(arguments);}
-	gtag('js', new Date());
+ 
 
-	gtag('config', 'G-M03GCRBYV1');
-	</script>
+<head>
+
 	
     <meta charset="utf-8" />
     <title>1D-Chess</title>
@@ -30,6 +24,8 @@
 	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#b58863">
 	<meta name="msapplication-TileColor" content="#da532c">
 	<meta name="theme-color" content="#ffffff">
+	<div id="ripple-container"></div>
+
 </head>
 
 <div class="pieces-images" hidden>
@@ -46,12 +42,59 @@
     <div class="site-title">
 		1D-Chess
 		<div class="site-subtitle">
-			By: Rowan Monk
+			By: HSR-projects
 		</div>
     </div>  
 </header>
+<div class="hypr-bg">
+  <div class="orb"></div>
+  <div class="orb delay1"></div>
+  <div class="orb delay2"></div>
+</div>
+
+<script>
+  const canvas = document.getElementById("chess-canvas");
+  const rippleContainer = document.getElementById("ripple-container");
+
+  // Trigger a ripple at a specific x position (like where a piece moves)
+  function triggerRipple(x) {
+    const ripple = document.createElement("div");
+    ripple.classList.add("ripple");
+    ripple.style.left = `${x - 10}px`;
+    ripple.style.top = `40px`; // center vertically
+    rippleContainer.appendChild(ripple);
+    
+    setTimeout(() => ripple.remove(), 900);
+  }
+
+  // Example: ripple on click
+  canvas.addEventListener("click", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    triggerRipple(x);
+  });
+
+  // Optionally, call triggerRipple(piecePositionX) when a move happens in 1d-chess.js
+  // Example: triggerRipple(300);
+</script>
+
 
 <body>
+	<script>
+  // Trigger the pulse effect manually (e.g. after a move or event)
+  function triggerGlow() {
+    const canvas = document.getElementById("chess-canvas");
+    canvas.classList.remove("move-pulse"); // reset animation
+    void canvas.offsetWidth; // reflow trick to restart animation
+    canvas.classList.add("move-pulse");
+  }
+
+  // Example: you can call triggerGlow() from your 1d-chess.js
+  // whenever a move completes.
+  // For demo: pulse every 8 seconds
+  setInterval(triggerGlow, 8000);
+</script>
+
 
 	<div id="chess-container">
 		<canvas id="chess-canvas" width="800" height="100"></canvas>
@@ -114,6 +157,8 @@
 
 		
 	</main>
+
+	
 	
 </body>
 </html>
